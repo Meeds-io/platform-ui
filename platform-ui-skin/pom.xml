@@ -23,7 +23,7 @@
   <parent>
     <artifactId>platform-ui</artifactId>
     <groupId>io.meeds.platform-ui</groupId>
-    <version>8.0.x-SNAPSHOT</version>
+    <version>8.0.x-experience-SNAPSHOT</version>
   </parent>
 
   <artifactId>platform-ui-skin</artifactId>
