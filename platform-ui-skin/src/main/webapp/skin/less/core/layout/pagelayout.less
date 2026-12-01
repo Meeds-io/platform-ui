@@ -242,13 +242,16 @@
 
   .layout-section {
 
-    &:first-of-type {
+    // The first and last sections shown carry the page's margins: a section
+    // whose applications are all hidden is hidden, and its next one takes them.
+    // The :where() keeps the specificity of the :first-of-type it replaces
+    &:nth-child(1 of :where(.layout-section:not(.hidden))) {
       padding-top: var(--allPagesMarginTop, 10px);
       .layout-section-content {
         padding-top: var(--sectionMarginTop, var(--allPagesNoMarginTop, 10px));
       }
     }
-    &:last-of-type {
+    &:nth-last-child(1 of :where(.layout-section:not(.hidden))) {
       padding-bottom: var(--allPagesMarginBottom, 10px);
       .layout-section-content {
         padding-bottom: var(--sectionMarginBottom, var(--allPagesNoMarginBottom, 10px));
