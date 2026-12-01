@@ -243,15 +243,17 @@
   .layout-section {
 
     // The first and last sections shown carry the page's margins: a section
-    // whose applications are all hidden is hidden, and its next one takes them.
-    // The :where() keeps the specificity of the :first-of-type it replaces
-    &:nth-child(1 of :where(.layout-section:not(.hidden))) {
+    // whose applications are all hidden is hidden and marked with
+    // data-hidden-with-applications (social's $updateApplicationVisibility),
+    // and its next one takes them. The :where() keeps the specificity of the
+    // :first-of-type it replaces
+    &:nth-child(1 of :where(.layout-section:not(.hidden):not([data-hidden-with-applications]))) {
       padding-top: var(--allPagesMarginTop, 10px);
       .layout-section-content {
         padding-top: var(--sectionMarginTop, var(--allPagesNoMarginTop, 10px));
       }
     }
-    &:nth-last-child(1 of :where(.layout-section:not(.hidden))) {
+    &:nth-last-child(1 of :where(.layout-section:not(.hidden):not([data-hidden-with-applications]))) {
       padding-bottom: var(--allPagesMarginBottom, 10px);
       .layout-section-content {
         padding-bottom: var(--sectionMarginBottom, var(--allPagesNoMarginBottom, 10px));
@@ -414,7 +416,8 @@
     .layout-section:not(.hidden-sm-and-down) {
       padding-top: 10px;
     }
-    .layout-section:not(.hidden-sm-and-down) ~ .layout-section:not(.hidden-sm-and-down) {
+    // A section hidden with its applications starts no later section's margin
+    .layout-section:not(.hidden-sm-and-down):where(:not(.hidden):not([data-hidden-with-applications])) ~ .layout-section:not(.hidden-sm-and-down) {
       padding-top: 0;
     }
 
