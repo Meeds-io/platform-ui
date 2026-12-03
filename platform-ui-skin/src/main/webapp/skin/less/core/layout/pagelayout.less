@@ -246,8 +246,11 @@
     // whose applications are all hidden is hidden and marked with
     // data-hidden-with-applications (social's $updateApplicationVisibility),
     // and its next one takes them. The :where() keeps the specificity of the
-    // :first-of-type it replaces
-    &:nth-child(1 of :where(.layout-section:not(.hidden):not([data-hidden-with-applications]))) {
+    // :first-of-type it replaces. A page background with a margin or a radius
+    // renders a .layout-background-layer before the sections, which
+    // :first-of-type matched instead of a section: the sections after it keep
+    // no page top margin
+    &:nth-child(1 of :where(.layout-section:not(.hidden):not([data-hidden-with-applications]))):where(:not(.layout-background-layer ~ *)) {
       padding-top: var(--allPagesMarginTop, 10px);
       .layout-section-content {
         padding-top: var(--sectionMarginTop, var(--allPagesNoMarginTop, 10px));
