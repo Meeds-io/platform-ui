@@ -1529,7 +1529,7 @@
 
 /* On a screen with no hover, a .hover-swap-parent that also carries .hover-swap-touch-open shows its alternative
    content for good, in its place in the row, since no hover will ever reveal it there; a .hover-swap-default
-   content stays shown beside it */
+   content stays shown beside it at rest, and is hidden as elsewhere while the parent holds the focus or is hovered */
 @media (hover: none) {
   .hover-swap-parent.hover-swap-touch-open .hover-swap-alt {
     position: static;
