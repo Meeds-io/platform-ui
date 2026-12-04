@@ -790,23 +790,31 @@
   }
 }
 
-// A date picker written at the Subtitle size, such as a side panel's mini calendar: the weekday initials take the whole
-// Subtitle style, the day numbers the body text colour at the Subtitle size, the month label the body text weight at the
-// Subtitle size. Vuetify sizes these elements itself (12px, the initials in 600 and black at 38%, the month in bold), and
-// its picker puts no class on them, hence a class on the picker. The repeated classes outrank .VuetifyApp
-// .theme--light.v-date-picker-table th (0,3,1), .VuetifyApp .v-date-picker-table .v-btn (0,3,0) and .VuetifyApp
-// .v-date-picker-header__value button (0,2,1); the day buttons keep their weight, the selected and today's days their
-// !important colour classes, the month label its theme colour
+// A date picker written at the Subtitle size, such as a side panel's mini calendar: the weekday initials and the week
+// numbers take the Subtitle font, the day numbers and the month label the Subtitle size, the month label the body text
+// weight; on a light picker the initials and week numbers also take the Subtitle colour and the day numbers the body
+// text colour, a dark picker keeping Vuetify's colours. Vuetify sizes these elements itself (12px, the initials in 600
+// and black at 38%, the month in bold), and its picker puts no class on them, hence a class on the picker. The repeated
+// classes outrank .VuetifyApp .v-date-picker-table--date th (0,2,1), .VuetifyApp .theme--light.v-date-picker-table th
+// (0,3,1), .VuetifyApp .v-date-picker-table .v-btn (0,3,0) and .VuetifyApp .v-date-picker-header__value button (0,2,1);
+// the day buttons keep their weight, the selected and today's days their !important colour classes, the month label
+// its theme colour
 .date-picker-subtitle {
-  .theme--light.v-date-picker-table.v-date-picker-table {
-    th {
+  .v-date-picker-table.v-date-picker-table {
+    th,
+    .v-date-picker-table--date__week {
       font-size: @textSubtitleFontSize;
       font-weight: @textSubtitleFontWeight;
       font-style: @textSubtitleFontStyle;
-      color: @textSubtitleColor;
     }
     .v-btn {
       font-size: @textSubtitleFontSize;
+    }
+  }
+  .theme--light.v-date-picker-table.v-date-picker-table {
+    th,
+    .v-date-picker-table--date__week {
+      color: @textSubtitleColor;
     }
     .v-btn.theme--light:not(.v-btn--active):not(.v-btn--disabled) {
       color: @textColor;
