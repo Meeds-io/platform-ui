@@ -1542,12 +1542,10 @@
    is a mask, so it fades to whatever is behind it, a themed or transparent background included. Give the element
    an 8px end padding (pe-2) and hide its overflow, so a text that fits is never faded */
 .text-fade-end {
-  -webkit-mask-image: ~"linear-gradient(to right, #000 calc(100% - 8px), transparent)";
-  mask-image: ~"linear-gradient(to right, #000 calc(100% - 8px), transparent)";
-}
-html[dir="rtl"] .text-fade-end {
-  -webkit-mask-image: ~"linear-gradient(to left, #000 calc(100% - 8px), transparent)";
-  mask-image: ~"linear-gradient(to left, #000 calc(100% - 8px), transparent)";
+  -webkit-mask-image: ~"linear-gradient(to right, #000 calc(100% - 8px), transparent)" ~'; /** orientation=lt */ ';
+  -webkit-mask-image: ~"linear-gradient(to left, #000 calc(100% - 8px), transparent)" ~'; /** orientation=rt */ ';
+  mask-image: ~"linear-gradient(to right, #000 calc(100% - 8px), transparent)" ~'; /** orientation=lt */ ';
+  mask-image: ~"linear-gradient(to left, #000 calc(100% - 8px), transparent)" ~'; /** orientation=rt */ ';
 }
 
 /* Stretched link: a .stretched-link covers its nearest positioned ancestor (.position-relative), so the whole
