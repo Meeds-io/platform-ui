@@ -1533,6 +1533,27 @@
   }
 }
 
+/* On a screen with no hover, a .hover-swap-parent that also carries .hover-swap-touch-open shows its alternative
+   content for good, in its place in the row, since no hover will ever reveal it there; a .hover-swap-default
+   content stays shown beside it at rest, and is hidden as elsewhere while the parent holds the focus or is hovered */
+@media (hover: none) {
+  .hover-swap-parent.hover-swap-touch-open .hover-swap-alt {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Text fade at the end: a .text-fade-end text fades out over its last 8px instead of ending with an ellipsis. It
+   is a mask, so it fades to whatever is behind it, a themed or transparent background included. Give the element
+   an 8px end padding (pe-2) and hide its overflow, so a text that fits is never faded */
+.text-fade-end {
+  -webkit-mask-image: ~"linear-gradient(to right, #000 calc(100% - 8px), transparent)" ~'; /** orientation=lt */ ';
+  -webkit-mask-image: ~"linear-gradient(to left, #000 calc(100% - 8px), transparent)" ~'; /** orientation=rt */ ';
+  mask-image: ~"linear-gradient(to right, #000 calc(100% - 8px), transparent)" ~'; /** orientation=lt */ ';
+  mask-image: ~"linear-gradient(to left, #000 calc(100% - 8px), transparent)" ~'; /** orientation=rt */ ';
+}
+
 /* Stretched link: a .stretched-link covers its nearest positioned ancestor (.position-relative), so the whole
    card is clickable through one tab stop, and its focus ring is drawn around the card, with the link's own
    corner radius (give the link the card's rounded class to match it); the card's other controls take
