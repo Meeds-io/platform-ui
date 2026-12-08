@@ -392,6 +392,26 @@
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
 
+      // a wide picture's scrollbar always shows: an overlay scrollbar (macOS)
+      // stays hidden until a scroll, so the cut-off picture read as cut. The
+      // standard properties are reset because a value inherited from a
+      // drawer (.specific-scrollbar()) makes Chrome ignore these rules
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+
+      &::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: @richTableGridStrong;
+        border-radius: 4px;
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background-color: @greyColorLighten1;
+      }
+
       // the SVG keeps its viewBox and takes the card's width; a diagram's own
       // inline max-width still wins, so a small diagram is not blown up, and a
       // wide one carries an inline min-width (its readable floor, written by
