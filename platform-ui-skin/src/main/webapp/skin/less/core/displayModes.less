@@ -83,14 +83,31 @@
   }
 }
 
+// A white menu, or a white list or card in a menu, keeps its white in dark as in light (core/layout/globalLayout.less):
+// the skin's dark colours and the theme's icon grey are unset on it, so its text and ink take their light values and
+// its icons the skin's default grey, legible on white. A rule keyed on the document's mode, written so it never reaches
+// a light scope
+.skin-dark-white-menu() {
+  .v-menu__content.v-menu__content.white:not(.transparent),
+  .v-menu__content .v-list.v-list.white:not(.transparent),
+  .v-menu__content .v-card.v-card.white:not(.transparent) {
+    &:not([data-display-mode="light"] *) {
+      .skin-light-scope-colors();
+      --allPagesGreyColorLighten1: initial;
+    }
+  }
+}
+
 :root[data-display-mode="dark"] {
   .skin-dark-colors();
   .skin-dark-rich-text();
+  .skin-dark-white-menu();
 }
 @media (prefers-color-scheme: dark) {
   :root[data-display-mode="auto"] {
     .skin-dark-colors();
     .skin-dark-rich-text();
+    .skin-dark-white-menu();
   }
 }
 [data-display-mode="light"]:not(:root) {
