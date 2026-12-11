@@ -106,3 +106,34 @@
   }
 
 }
+
+// The toolbar in dark. Its icons are dark images drawn for a light toolbar: inverted, their hue kept, they read on the
+// dark surface as they do in light, at the rich editor's opacities. A pressed button has no background in any state,
+// only its border; in light the Vuetify link rule clears the CKEditor skin's #c5c5c5 at rest only. A rule keyed on the
+// document's mode, written so it never reaches a light scope
+.rich-editor-dark-toolbar() {
+  .richEditor, .activityRichEditor {
+    .cke_bottom, .cke_top {
+      .cke_button_icon:not([data-display-mode="light"] *) {
+        filter: invert(1) hue-rotate(180deg) opacity(0.2);
+      }
+      a.cke_button_on:not([data-display-mode="light"] *) {
+        &, &:hover, &:focus, &:active {
+          background-color: transparent;
+        }
+      }
+    }
+    .cke_focus .cke_button_icon:not([data-display-mode="light"] *) {
+      filter: invert(1) hue-rotate(180deg) opacity(0.4);
+    }
+  }
+}
+
+:root[data-display-mode="dark"] {
+  .rich-editor-dark-toolbar();
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-display-mode="auto"] {
+    .rich-editor-dark-toolbar();
+  }
+}
