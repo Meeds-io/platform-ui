@@ -338,13 +338,13 @@
 }
 
 .scroll-top .layout-sticky-top-bar, /* Used in Shared Layout Topbar */
-.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away) {
+.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away):not(.topbar-menu-floats) {
   box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
 }
 .scroll-top .layout-sidebar-section.layout-sticky-section .layout-sidebar-cell {
   background-color: var(--sectionBackgroundColorScroll) !important;
 }
-.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away) {
+.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away):not(.topbar-menu-floats) {
   background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
 }
@@ -359,8 +359,9 @@
   top: var(--sectionStickyTop, 0);
   z-index: 1;
 }
-/* A bar its navigation's display option makes scroll away keeps its own look, its own background included */
-.scroll-top.topbar-sticky .layout-banner-top-section:not(.topbar-menu-scrolls-away) {
+/* A bar its navigation's display option makes scroll away keeps its own look, its own background included, and a
+   floating bar takes its own */
+.scroll-top.topbar-sticky .layout-banner-top-section:not(.topbar-menu-scrolls-away):not(.topbar-menu-floats) {
   box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
   background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
@@ -386,8 +387,8 @@ body .layout-banner-top-section.topbar-menu-floats {
 body.scroll-top .layout-banner-top-section.topbar-menu-floats {
   width: ~"calc(100% - 32px)";
   max-width: 1200px;
-  /* the bottom margin stays the one a transparent bar sets */
-  margin-top: 8px;
+  /* a stuck bar sits at its top offset: the gap above it is that offset; the bottom margin stays a transparent bar's */
+  top: ~"calc(var(--sectionStickyTop, 0px) + 8px)";
   margin-left: auto;
   margin-right: auto;
   border-radius: 16px;
@@ -408,7 +409,7 @@ body .layout-banner-top-section.topbar-menu-scrolls-away,
 body .layout-banner-top-section.topbar-menu-stays-at-top,
 body .layout-banner-top-section.topbar-menu-floats,
 body .layout-banner-top-section.topbar-menu-transparent {
-  transition: background-color 0.3s ease, box-shadow 0.3s ease, margin 0.3s ease, width 0.3s ease, border-radius 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, width 0.3s ease, border-radius 0.3s ease;
 }
 @media (prefers-reduced-motion: reduce) {
   body .layout-banner-top-section.topbar-menu-scrolls-away,
