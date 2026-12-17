@@ -1672,6 +1672,21 @@
   }
 }
 
+// Lets the page show through a surface laid over its background
+.translucent-background {
+  background-color: ~"color-mix(in srgb, @{baseBackground} 55%, transparent)" !important;
+}
+// The focus ring of a text input, drawn around the field that holds it and its buttons
+.focus-ring-within {
+  &:focus-within {
+    outline: 2px solid @primaryColor;
+    outline-offset: 2px;
+  }
+  input:focus-visible {
+    outline: 0 !important;
+  }
+}
+
 /*
  * Looks of an item from its own color: --look-color, and for look-filled --look-from and --look-to, the ends of its gradient
  */
