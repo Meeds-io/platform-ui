@@ -1603,7 +1603,17 @@
  * hover-host on a parent plays the effect when that parent is hovered or focused
  */
 .hover-lift, .hover-lift-shadow {
+  position: relative;
   transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.5, 1), filter 0.28s cubic-bezier(0.25, 0.8, 0.5, 1);
+  // Under the edge the risen item leaves, so that the pointer over it stays on the item
+  &:hover::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 4px;
+  }
 }
 .hover-pop {
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
