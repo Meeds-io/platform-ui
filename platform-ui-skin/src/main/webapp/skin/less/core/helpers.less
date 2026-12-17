@@ -1693,6 +1693,9 @@
 .look-filled {
   background-color: transparent !important;
   background-image: ~"linear-gradient(135deg, var(--look-from), var(--look-to))" !important;
+  // The fill covers the item's own border, which otherwise cuts the edges of a circle
+  background-origin: border-box !important;
+  border-color: transparent !important;
 }
 .look-tint {
   background-color: ~"light-dark(color-mix(in srgb, var(--look-color) 16%, transparent), color-mix(in srgb, var(--look-color) 24%, transparent))" !important;
