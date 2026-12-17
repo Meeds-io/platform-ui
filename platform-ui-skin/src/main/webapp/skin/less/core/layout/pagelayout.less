@@ -337,14 +337,14 @@
   .specific-scrollbar();
 }
 
-.scroll-top .layout-sticky-top-bar, // Used in Shared Layout Topbar
-.scroll-top .layout-banner-top-section.layout-sticky-section {
+.scroll-top .layout-sticky-top-bar, /* Used in Shared Layout Topbar */
+.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away) {
   box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
 }
 .scroll-top .layout-sidebar-section.layout-sticky-section .layout-sidebar-cell {
   background-color: var(--sectionBackgroundColorScroll) !important;
 }
-.scroll-top .layout-banner-top-section.layout-sticky-section {
+.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away) {
   background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
 }
@@ -359,7 +359,8 @@
   top: var(--sectionStickyTop, 0);
   z-index: 1;
 }
-.scroll-top.topbar-sticky .layout-banner-top-section {
+/* A bar its navigation's display option makes scroll away keeps its own look, its own background included */
+.scroll-top.topbar-sticky .layout-banner-top-section:not(.topbar-menu-scrolls-away) {
   box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
   background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
@@ -371,6 +372,11 @@ body .layout-banner-top-section.topbar-menu-scrolls-away {
   position: relative !important;
   box-shadow: none !important;
 }
+/* Staying at the top, the bar takes the scrolled look the sticky top bar has */
+body.scroll-top .layout-banner-top-section.topbar-menu-stays-at-top {
+  box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
+  background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
+}
 body .layout-banner-top-section.topbar-menu-stays-at-top,
 body .layout-banner-top-section.topbar-menu-floats {
   position: sticky !important;
@@ -380,7 +386,10 @@ body .layout-banner-top-section.topbar-menu-floats {
 body.scroll-top .layout-banner-top-section.topbar-menu-floats {
   width: ~"calc(100% - 32px)";
   max-width: 1200px;
-  margin: 8px auto 0;
+  /* the bottom margin stays the one a transparent bar sets */
+  margin-top: 8px;
+  margin-left: auto;
+  margin-right: auto;
   border-radius: 16px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
   background-color: ~"var(--topbarMenuFloatingBackground, rgba(255, 255, 255, 0.6)) !important";
