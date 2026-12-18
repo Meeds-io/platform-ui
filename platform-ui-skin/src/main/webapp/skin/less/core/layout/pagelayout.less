@@ -84,6 +84,27 @@
   }
 }
 
+// An application's drawer shown in a window of a page (social's PinneableDrawer, in the Application Viewer) is the
+// window's content: its expanded frame and the drawer cards inside it show the window's background and take its text
+// styles, as .layout-drawer-application does in a drawer. A menu attached in it stays a popup
+.layout-embedded-drawer-surface() {
+  .layout-drawer-application-text();
+  color: @textColor;
+  font-size: @textFontSize;
+  font-style: @textFontStyle;
+  font-weight: @textFontWeight;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.layout-embedded-drawer {
+  .page-background,
+  .layout-drawer {
+    &:not(.v-menu__content):not(.v-menu__content *) {
+      .layout-embedded-drawer-surface();
+    }
+  }
+}
+
 // A menu attached in an application is a popup, as a detached one is: written once, outside the application container
 // selectors, which would multiply its surface and control rules
 .application-body .v-menu__content:not(:where(.white)) {
