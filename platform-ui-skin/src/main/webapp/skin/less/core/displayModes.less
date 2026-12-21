@@ -49,30 +49,6 @@
   --skinGreyDarken3: #C9CED2;
 }
 
-.skin-light-scope-colors() {
-  --allPagesBaseBackground: initial;
-  --allPagesBaseBackgroundDark: initial;
-  --allPagesBaseColor: initial;
-  --allPagesBaseColorDark: initial;
-  --allPagesBaseColorMedium: initial;
-  --allPagesBaseColorLight: initial;
-  --allPagesLightGrey: initial;
-  --allPagesDarkGrey: initial;
-  --allPagesRevealBackgroundHover: initial;
-  --allPagesBorderColorLight: initial;
-  --allPagesBorderColorDark: initial;
-  --allPagesHeadingColor: initial;
-  --allPagesToolbarLightLinkHoverColor: initial;
-  --allPagesDropdownArrowRight: initial;
-  --allPagesGreyColorOpacity2: initial;
-  --skinInk: initial;
-  --skinGreyLighten1: initial;
-  --skinGreyLighten2: initial;
-  --skinGreyLighten3: initial;
-  --skinGreyLighten4: initial;
-  --skinGreyDarken3: initial;
-}
-
 // Rich text in dark: an inline colour equal to black or white (marked rt-color-black / rt-color-white when the content
 // is rendered, by social's rich-text helper) takes the Auto text colour; any other colour stays as set. A rule keyed
 // on the document's mode, written so it never reaches a light scope
@@ -92,8 +68,7 @@
   .v-menu__content .v-list.v-list.white:not(.transparent),
   .v-menu__content .v-card.v-card.white:not(.transparent) {
     &:not([data-display-mode="light"] *) {
-      .skin-light-scope-colors();
-      --allPagesGreyColorLighten1: initial;
+      .skin-light-surface-dark-colors();
     }
   }
 }

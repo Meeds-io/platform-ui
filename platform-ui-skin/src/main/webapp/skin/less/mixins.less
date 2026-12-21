@@ -522,9 +522,9 @@
   }
 }
 
-// A light surface takes the skin's default text, icon grey and ink in dark and automatic dark, as a white menu does
-// (core/layout/globalLayout.less). Called at the top level, once per selector (a list is not split); a light scope is
-// left as it is
+// A light surface takes in dark and automatic dark what a white menu takes: the skin's default text and icons, and the
+// skin's light colours (core/layout/globalLayout.less, core/displayModes.less). Called at the top level, once per
+// selector (a list is not split); a light scope is left as it is
 .skin-dark-light-surface(@selector) {
   :root[data-display-mode="dark"] {
     @{selector} {
@@ -543,9 +543,54 @@
     }
   }
 }
-.skin-light-surface-colors() {
+// A light surface's text and icons in the skin's defaults, legible on white whatever the surrounding text colours: the
+// white menus (core/layout/globalLayout.less) and .skin-dark-light-surface()
+.skin-light-surface-text() {
   --appTextColor: @textColorDefault;
+  --appTextTitleColor: @textTitleColorDefault;
+  --appTextHeaderColor: @textHeaderColorDefault;
+  --appTextSubtitleColor: @textSubtitleColorDefault;
+  --allPagesMenuTextColor: initial;
   --appIconColor: initial;
   --allPagesBaseIconColor: initial;
+  .unset-app-text-background(Text);
+  .unset-app-text-background(TextTitle);
+  .unset-app-text-background(TextHeader);
+  .unset-app-text-background(TextSubtitle);
+}
+
+// The skin's own dark colours unset, back to their light literals: a light scope (core/displayModes.less)
+.skin-light-scope-colors() {
+  --allPagesBaseBackground: initial;
+  --allPagesBaseBackgroundDark: initial;
+  --allPagesBaseColor: initial;
+  --allPagesBaseColorDark: initial;
+  --allPagesBaseColorMedium: initial;
+  --allPagesBaseColorLight: initial;
+  --allPagesLightGrey: initial;
+  --allPagesDarkGrey: initial;
+  --allPagesRevealBackgroundHover: initial;
+  --allPagesBorderColorLight: initial;
+  --allPagesBorderColorDark: initial;
+  --allPagesHeadingColor: initial;
+  --allPagesToolbarLightLinkHoverColor: initial;
+  --allPagesDropdownArrowRight: initial;
+  --allPagesGreyColorOpacity2: initial;
   --skinInk: initial;
+  --skinGreyLighten1: initial;
+  --skinGreyLighten2: initial;
+  --skinGreyLighten3: initial;
+  --skinGreyLighten4: initial;
+  --skinGreyDarken3: initial;
+}
+
+// The same in dark on a light surface, with the theme's icon grey: the white menus (core/displayModes.less) and
+// .skin-dark-light-surface()
+.skin-light-surface-dark-colors() {
+  .skin-light-scope-colors();
+  --allPagesGreyColorLighten1: initial;
+}
+.skin-light-surface-colors() {
+  .skin-light-surface-text();
+  .skin-light-surface-dark-colors();
 }
