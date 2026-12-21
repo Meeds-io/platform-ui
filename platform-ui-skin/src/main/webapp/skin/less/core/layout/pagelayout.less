@@ -104,6 +104,25 @@
     }
   }
 }
+// On a dark page, a light-only application's drawer keeps its light scope, which resets the window's colours: it paints
+// the light application surface its text is read on, in the window's shape
+.layout-embedded-drawer-light-surface() {
+  .layout-embedded-drawer[data-display-mode="light"]:not(:root) {
+    background-color: ~"@{appBackgroundColor} !important";
+    border-top-right-radius: @appBorderRadiusTopRight;
+    border-top-left-radius: @appBorderRadiusTopLeft;
+    border-bottom-right-radius: @appBorderRadiusBottomRight;
+    border-bottom-left-radius: @appBorderRadiusBottomLeft;
+  }
+}
+:root[data-display-mode="dark"] {
+  .layout-embedded-drawer-light-surface();
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-display-mode="auto"] {
+    .layout-embedded-drawer-light-surface();
+  }
+}
 
 // A menu attached in an application is a popup, as a detached one is: written once, outside the application container
 // selectors, which would multiply its surface and control rules
