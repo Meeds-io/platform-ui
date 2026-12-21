@@ -30,6 +30,8 @@
 @primaryColor: var(--allPagesPrimaryColor, @primaryColorDefault);
 // Primary as text: the readable (adjusted) value the server computes, the raw Primary when a page has none
 @primaryColorText: var(--allPagesPrimaryTextColor, @primaryColor);
+// Primary as a fill under white text: the server darkens it until white reads on it, the raw Primary when a page has none
+@primaryColorFill: var(--allPagesPrimaryFillColor, @primaryColor);
 @primaryColorLight: var(--allPagesPrimaryColorLight, lighten(@primaryColorDefault, 10%));
 @primaryDarkColorGradientEnd: var(--allPagesPrimaryDarkColorGradientEnd, darken(@primaryColorDefault, 5%));
 @primaryDarkerColorGradientEnd: var(--allPagesPrimaryDarkerColorGradientEnd, darken(@primaryColorDefault, 15%));
