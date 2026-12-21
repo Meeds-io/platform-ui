@@ -84,6 +84,46 @@
   }
 }
 
+// An application's drawer shown in a window of a page (social's PinneableDrawer, in the Application Viewer) is the
+// window's content: its expanded frame and the drawer cards inside it show the window's background and take its text
+// styles, as .layout-drawer-application does in a drawer. A menu attached in it stays a popup
+.layout-embedded-drawer-surface() {
+  .layout-drawer-application-text();
+  color: @textColor;
+  font-size: @textFontSize;
+  font-style: @textFontStyle;
+  font-weight: @textFontWeight;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.layout-embedded-drawer {
+  .page-background,
+  .layout-drawer {
+    &:not(.v-menu__content):not(.v-menu__content *) {
+      .layout-embedded-drawer-surface();
+    }
+  }
+}
+// On a dark page, a light-only application's drawer keeps its light scope, which resets the window's colours: it paints
+// the light application surface its text is read on, in the window's shape
+.layout-embedded-drawer-light-surface() {
+  .layout-embedded-drawer[data-display-mode="light"]:not(:root) {
+    background-color: ~"@{appBackgroundColor} !important";
+    border-top-right-radius: @appBorderRadiusTopRight;
+    border-top-left-radius: @appBorderRadiusTopLeft;
+    border-bottom-right-radius: @appBorderRadiusBottomRight;
+    border-bottom-left-radius: @appBorderRadiusBottomLeft;
+  }
+}
+:root[data-display-mode="dark"] {
+  .layout-embedded-drawer-light-surface();
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-display-mode="auto"] {
+    .layout-embedded-drawer-light-surface();
+  }
+}
+
 // A menu attached in an application is a popup, as a detached one is: written once, outside the application container
 // selectors, which would multiply its surface and control rules
 .application-body .v-menu__content:not(:where(.white)) {
