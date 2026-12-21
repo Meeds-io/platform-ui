@@ -521,3 +521,31 @@
     width: 100%;
   }
 }
+
+// A light surface takes the skin's default text, icon grey and ink in dark and automatic dark, as a white menu does
+// (core/layout/globalLayout.less). Called at the top level, once per selector (a list is not split); a light scope is
+// left as it is
+.skin-dark-light-surface(@selector) {
+  :root[data-display-mode="dark"] {
+    @{selector} {
+      &:not([data-display-mode="light"] *) {
+        .skin-light-surface-colors();
+      }
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root[data-display-mode="auto"] {
+      @{selector} {
+        &:not([data-display-mode="light"] *) {
+          .skin-light-surface-colors();
+        }
+      }
+    }
+  }
+}
+.skin-light-surface-colors() {
+  --appTextColor: @textColorDefault;
+  --appIconColor: initial;
+  --allPagesBaseIconColor: initial;
+  --skinInk: initial;
+}
