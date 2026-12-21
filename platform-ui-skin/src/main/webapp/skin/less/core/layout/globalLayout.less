@@ -215,17 +215,7 @@
 .v-menu__content.v-menu__content.white:not(.transparent),
 .v-menu__content .v-list.v-list.white:not(.transparent),
 .v-menu__content .v-card.v-card.white:not(.transparent) {
-  --appTextColor: @textColorDefault;
-  --appTextTitleColor: @textTitleColorDefault;
-  --appTextHeaderColor: @textHeaderColorDefault;
-  --appTextSubtitleColor: @textSubtitleColorDefault;
-  --allPagesMenuTextColor: initial;
-  --appIconColor: initial;
-  --allPagesBaseIconColor: initial;
-  .unset-app-text-background(Text);
-  .unset-app-text-background(TextTitle);
-  .unset-app-text-background(TextHeader);
-  .unset-app-text-background(TextSubtitle);
+  .skin-light-surface-text();
   color: @btnColor;
 }
 #vuetify-apps > .v-dialog__content {
