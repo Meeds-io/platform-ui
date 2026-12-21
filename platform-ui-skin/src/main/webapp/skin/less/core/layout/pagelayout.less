@@ -337,14 +337,14 @@
   .specific-scrollbar();
 }
 
-.scroll-top .layout-sticky-top-bar, // Used in Shared Layout Topbar
-.scroll-top .layout-banner-top-section.layout-sticky-section {
+.scroll-top .layout-sticky-top-bar, /* Used in Shared Layout Topbar */
+.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away):not(.topbar-menu-floats) {
   box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
 }
 .scroll-top .layout-sidebar-section.layout-sticky-section .layout-sidebar-cell {
   background-color: var(--sectionBackgroundColorScroll) !important;
 }
-.scroll-top .layout-banner-top-section.layout-sticky-section {
+.scroll-top .layout-banner-top-section.layout-sticky-section:not(.topbar-menu-scrolls-away):not(.topbar-menu-floats) {
   background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
 }
@@ -359,10 +359,65 @@
   top: var(--sectionStickyTop, 0);
   z-index: 1;
 }
-.scroll-top.topbar-sticky .layout-banner-top-section {
+/* A bar its navigation's display option makes scroll away keeps its own look, its own background included, and a
+   floating bar takes its own */
+.scroll-top.topbar-sticky .layout-banner-top-section:not(.topbar-menu-scrolls-away):not(.topbar-menu-floats) {
   box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
   background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
+}
+/* Top bar navigation display options (social's TopBarMenu): its "On scroll" and "At the top of the page" choices are
+   classes the application sets on the top banner section holding it. With none set, the section keeps the branding's
+   sticky choice and its own sticky option above. The body prefix outranks the branding and section rules. */
+body .layout-banner-top-section.topbar-menu-scrolls-away {
+  position: relative !important;
+  box-shadow: none !important;
+}
+/* Staying at the top, the bar takes the scrolled look the sticky top bar has */
+body.scroll-top .layout-banner-top-section.topbar-menu-stays-at-top {
+  box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
+  background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
+}
+body .layout-banner-top-section.topbar-menu-stays-at-top,
+body .layout-banner-top-section.topbar-menu-floats {
+  position: sticky !important;
+  top: var(--sectionStickyTop, 0);
+  z-index: 5;
+}
+body.scroll-top .layout-banner-top-section.topbar-menu-floats {
+  width: ~"calc(100% - 32px)";
+  max-width: 1200px;
+  /* a stuck bar sits at its top offset: the gap above it is that offset; the bottom margin stays a transparent bar's */
+  top: ~"calc(var(--sectionStickyTop, 0px) + 8px)";
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+  background-color: ~"var(--topbarMenuFloatingBackground, rgba(255, 255, 255, 0.6)) !important";
+  backdrop-filter: blur(12px);
+}
+/* Transparent at the top: the bar lies over the first section, with no background until the page scrolls */
+body .layout-banner-top-section.topbar-menu-transparent {
+  margin-bottom: ~"calc(-1 * var(--topbarMenuSectionHeight, 0px))";
+  z-index: 5;
+}
+body:not(.scroll-top) .layout-banner-top-section.topbar-menu-transparent {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body .layout-banner-top-section.topbar-menu-scrolls-away,
+body .layout-banner-top-section.topbar-menu-stays-at-top,
+body .layout-banner-top-section.topbar-menu-floats,
+body .layout-banner-top-section.topbar-menu-transparent {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, width 0.3s ease, border-radius 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body .layout-banner-top-section.topbar-menu-scrolls-away,
+  body .layout-banner-top-section.topbar-menu-stays-at-top,
+  body .layout-banner-top-section.topbar-menu-floats,
+  body .layout-banner-top-section.topbar-menu-transparent {
+    transition: none;
+  }
 }
 /* Shared-layout Topbar: On Scroll colour once the page is scrolled (the topbar is always sticky there).
    .layout-top-bar is every element painted with the Topbar branding colour, the detached drop-down menus included. */
