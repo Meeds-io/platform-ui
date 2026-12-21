@@ -76,6 +76,9 @@
 // A page opened in place in a drawer, and its menus (mixins.less, .layout-drawer())
 .light-scope-context(~".layout-drawer .layout-drawer-application"; @layoutDrawerApplicationText);
 .light-scope-context(~".topBar-navigation-drop-menu .layout-drawer-application"; @layoutDrawerApplicationText);
+// An application's drawer shown in a window of a page (pagelayout.less, .layout-embedded-drawer)
+.light-scope-context(~".layout-embedded-drawer .page-background:not(.v-menu__content):not(.v-menu__content *)"; @layoutDrawerApplicationText);
+.light-scope-context(~".layout-embedded-drawer .layout-drawer:not(.v-menu__content):not(.v-menu__content *)"; @layoutDrawerApplicationText);
 .light-scope-context(~".layout-drawer .layout-drawer-application .v-menu__content"; @layoutDrawerText);
 .light-scope-context(~".topBar-navigation-drop-menu .layout-drawer-application .v-menu__content"; @layoutDrawerText);
 // A drawer inside a page opened in place in a drawer: its own drawer text again, after the page's application text.
