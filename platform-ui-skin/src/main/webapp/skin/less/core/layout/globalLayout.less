@@ -301,6 +301,68 @@
   background-attachment: ~"var(--allPagesBackgroundAttachment, scroll)";
 }
 
+/*
+ * The shared Topbar is above this scroller. When a Topbar colour, at rest or
+ * once scrolled, is not fully opaque, the Topbar is laid over the top of the
+ * scroller instead, so that the page scrolls under it, its sections included:
+ * the scroller then starts at the top of its parent, and its top padding, the
+ * Topbar height, keeps the page below the Topbar before it is scrolled, and
+ * its sticky elements below it once scrolled. Only when the Topbar is shown
+ * and the scroller is its next sibling, as in the shared layout: a page that
+ * hides the Topbar inline (the full-page chat sets it display: none) or
+ * another scroller leaves the page where it is.
+ * The site-wide background image layer paints on body then, so that it shows
+ * through the Topbar before the page is scrolled too, and the scroller paints
+ * none over it. The portal page template sets the class of each version of
+ * the theme in use (topbar-transparent-light, topbar-transparent-dark), the
+ * branding admin preview those of the theme it shows. A page's own image, or
+ * its opaque colour, is written inline on body by the page layout (layout
+ * ApplicationUtils.js) and replaces this layer. Like that page image, the
+ * layer keeps body's own attachment: it stays in place on a desktop, where
+ * body does not scroll.
+ */
+.site-background-under-transparent-top-bar() {
+  background-image: ~"var(--allPagesBackgroundImage, none)";
+  background-repeat: ~"var(--allPagesBackgroundRepeat, no-repeat)";
+  background-size: ~"var(--allPagesBackgroundSize, unset)";
+  background-position: ~"var(--allPagesBackgroundPosition, unset)";
+
+  .site-scroll-parent {
+    background-image: none;
+  }
+
+  #UITopBarContainerParent:not([style*="display: none"]):has(+ .site-scroll-parent) {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    // above the page's own layers below z-index 8, such as an absolute fab (4). The page's layers at 8 or more, such
+    // as the menus Vuetify attaches in it (stackMinZIndex 6 + 2), cover it, and so does everything outside the z-index
+    // 0 stacking context of #UIWorkingWorkspace: what is detached to #vuetify-apps, the drawers mask
+    z-index: 7;
+  }
+  #UITopBarContainerParent:not([style*="display: none"]) + .site-scroll-parent {
+    padding-top: @topbarHeight;
+    scroll-padding-top: @topbarHeight;
+    // the inline height limit set by the scroll listener (social BodyScrollListener.js) counts the Topbar out
+    max-height: ~"var(--100vh, 100vh) !important";
+  }
+}
+:root[data-display-mode="light"] body.topbar-transparent-light:has(#UITopBarContainerParent),
+:root[data-display-mode="dark"] body.topbar-transparent-dark:has(#UITopBarContainerParent) {
+  .site-background-under-transparent-top-bar();
+}
+@media (prefers-color-scheme: light) {
+  :root[data-display-mode="auto"] body.topbar-transparent-light:has(#UITopBarContainerParent) {
+    .site-background-under-transparent-top-bar();
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-display-mode="auto"] body.topbar-transparent-dark:has(#UITopBarContainerParent) {
+    .site-background-under-transparent-top-bar();
+  }
+}
+
 @media (min-width: @minTabletWidth) {
   .site-scroll-parent {
     .specific-scrollbar()
