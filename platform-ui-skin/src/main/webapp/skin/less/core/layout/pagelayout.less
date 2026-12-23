@@ -730,3 +730,21 @@ body .layout-banner-top-section.topbar-menu-transparent {
     padding-bottom: 0;
   }
 }
+
+/* A Hero section's button starts where its text starts: a Block of content sets its text 24px in from its edges */
+.VuetifyApp .layout-hero-section .block-button {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* A Hero section on tablet and mobile: its texts are centered and each of its buttons takes the full width */
+@media (max-width: @maxTabletWidth) {
+  .VuetifyApp .layout-hero-section {
+    .layout-application {
+      text-align: center;
+    }
+    .block-button .block-button-link {
+      width: 100%;
+    }
+  }
+}
