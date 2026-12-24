@@ -650,6 +650,12 @@
       }
     }
 
+    /* A button whose focus overlay shows for the keyboard only: the focus a mouse click gives it, or that a closed
+       drawer gives back to it, looks like nothing */
+    .v-btn.focus-overlay-on-keyboard:focus:not(:focus-visible):not(:hover)::before {
+      opacity: 0;
+    }
+
     /* Text fields' focus: no dashed frame, a black border around the whole field instead, icons included, however
        the field got the focus. A browser counts a text field as keyboard-focused after a click or an autofocus too,
        so the common indicator above would show on every field clicked. The rules below draw it on a plain field and
