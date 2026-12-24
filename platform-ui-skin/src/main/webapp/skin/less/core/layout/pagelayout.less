@@ -748,3 +748,60 @@ body .layout-banner-top-section.topbar-menu-transparent {
     }
   }
 }
+
+/* A Footer section: a fixed section whose height follows its content, instead of its width. Its rows keep one same height, which the page editor relies on to resize and move cells */
+.VuetifyApp .layout-sections-parent .layout-footer-section {
+  aspect-ratio: auto;
+  grid-template-rows: none;
+  grid-auto-rows: 1fr;
+  overflow: visible;
+
+  .grid-cell .PORTLET-FRAGMENT {
+    --appHeight: auto;
+    --appHeightScroll: visible;
+    --appMaxHeight: none;
+  }
+  > .layout-footer-legal {
+    border-top: 1px solid @primaryColor;
+  }
+  // The line above the legal row crosses the gap between its two cells
+  > .layout-footer-legal-links {
+    margin-inline-start: ~"calc(0px - var(--grid-layout-gap, 20px))";
+    padding-inline-start: ~"var(--grid-layout-gap, 20px)";
+    text-align: end;
+  }
+}
+
+/* A Footer section on tablet and mobile: its link columns go two per row after the other blocks, and its legal links go last, under the copyright */
+.footer-section-mobile() {
+  flex-flow: row wrap !important;
+  column-gap: ~"var(--grid-layout-gap, 20px)";
+
+  > .grid-cell {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  > .layout-footer-links {
+    flex-basis: ~"calc((100% - var(--grid-layout-gap, 20px)) / 2)";
+    max-width: ~"calc((100% - var(--grid-layout-gap, 20px)) / 2)";
+    order: 1;
+  }
+  > .layout-footer-legal {
+    order: 2;
+  }
+  > .layout-footer-legal-links {
+    border-top: 0;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    text-align: start;
+  }
+}
+@media (max-width: @maxTabletWidth) {
+  .VuetifyApp .layout-sections-parent .layout-footer-section {
+    .footer-section-mobile();
+  }
+}
+/* The page editor's mobile view is a narrow box in a wide window */
+.VuetifyApp .layout-mobile-view .layout-footer-section {
+  .footer-section-mobile();
+}
