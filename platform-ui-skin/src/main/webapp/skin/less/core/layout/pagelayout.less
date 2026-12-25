@@ -385,8 +385,12 @@
   background-color: var(--sectionBackgroundColorScroll) !important;
 }
 .scroll-top .layout-banner-top-section.layout-sticky-section {
-  background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
+}
+// The shared layout Topbar carries the section classes: its On Scroll colour is painted by .layout-top-bar only (below),
+// so that a partly transparent one is not painted twice
+.scroll-top .layout-banner-top-section.layout-sticky-section:not(.layout-sticky-top-bar) {
+  background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
 }
 .scroll-top .layout-sticky-top-bar {
   z-index: 10;
@@ -401,8 +405,10 @@
 }
 .scroll-top.topbar-sticky .layout-banner-top-section {
   box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.3) !important;
-  background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
   z-index: 5;
+}
+.scroll-top.topbar-sticky .layout-banner-top-section:not(.layout-sticky-top-bar) {
+  background-color: ~"var(--sectionBackgroundColorScroll, @{topBarBackgroundScrollColor}) !important";
 }
 /* Shared-layout Topbar: On Scroll colour once the page is scrolled (the topbar is always sticky there).
    .layout-top-bar is every element painted with the Topbar branding colour, the detached drop-down menus included. */
