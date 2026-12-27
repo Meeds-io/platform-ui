@@ -1023,10 +1023,17 @@
   }
 }
 
-.fa-book-open() {
+// fontawesome.less declares a class for each mixin name: LESS 1.7 matches a .fa-x() call against both, so the
+// nested rules of the mixin come out twice. The icon mixins core.css calls keep their body in .fa-x-style() and the
+// plain name as a wrapper, for the skins that import this file without the classes. Split another one the same way
+// before calling it from core.css (not .fa-border: .fa-border-style is an icon of its own)
+.fa-book-open-style() {
   &:before{
     content: "\f518";
   }
+}
+.fa-book-open() {
+  .fa-book-open-style();
 }
 
 .fa-book-reader() {
@@ -1239,10 +1246,13 @@
   }
 }
 
-.fa-calendar-check() {
+.fa-calendar-check-style() {
   &:before{
     content: "\f274";
   }
+}
+.fa-calendar-check() {
+  .fa-calendar-check-style();
 }
 
 .fa-calendar-day() {
@@ -1257,10 +1267,13 @@
   }
 }
 
-.fa-calendar-plus() {
+.fa-calendar-plus-style() {
   &:before{
     content: "\f271";
   }
+}
+.fa-calendar-plus() {
+  .fa-calendar-plus-style();
 }
 
 .fa-calendar-times() {
@@ -1563,10 +1576,13 @@
   }
 }
 
-.fa-check-circle() {
+.fa-check-circle-style() {
   &:before{
     content: "\f058";
   }
+}
+.fa-check-circle() {
+  .fa-check-circle-style();
 }
 
 .fa-check-double() {
@@ -1707,10 +1723,13 @@
   }
 }
 
-.fa-circle() {
+.fa-circle-style() {
   &:before{
     content: "\f111";
   }
+}
+.fa-circle() {
+  .fa-circle-style();
 }
 
 .fa-circle-notch() {
@@ -1731,10 +1750,13 @@
   }
 }
 
-.fa-clipboard() {
+.fa-clipboard-style() {
   &:before{
     content: "\f328";
   }
+}
+.fa-clipboard() {
+  .fa-clipboard-style();
 }
 
 .fa-clipboard-check() {
@@ -1743,10 +1765,13 @@
   }
 }
 
-.fa-clipboard-list() {
+.fa-clipboard-list-style() {
   &:before{
     content: "\f46d";
   }
+}
+.fa-clipboard-list() {
+  .fa-clipboard-list-style();
 }
 
 .fa-clock() {
@@ -1887,10 +1912,13 @@
   }
 }
 
-.fa-cog() {
+.fa-cog-style() {
   &:before{
     content: "\f013";
   }
+}
+.fa-cog() {
+  .fa-cog-style();
 }
 
 .fa-cogs() {
@@ -2673,10 +2701,13 @@
   }
 }
 
-.fa-ellipsis-v() {
+.fa-ellipsis-v-style() {
   &:before{
     content: "\f142";
   }
+}
+.fa-ellipsis-v() {
+  .fa-ellipsis-v-style();
 }
 
 .fa-ello() {
@@ -5433,10 +5464,13 @@
   }
 }
 
-.fa-newspaper() {
+.fa-newspaper-style() {
   &:before{
     content: "\f1ea";
   }
+}
+.fa-newspaper() {
+  .fa-newspaper-style();
 }
 
 .fa-nimblr() {
@@ -6747,10 +6781,13 @@
   }
 }
 
-.fa-shopping-bag() {
+.fa-shopping-bag-style() {
   &:before{
     content: "\f290";
   }
+}
+.fa-shopping-bag() {
+  .fa-shopping-bag-style();
 }
 
 .fa-shopping-basket() {
@@ -7395,10 +7432,13 @@
   }
 }
 
-.fa-stream() {
+.fa-stream-style() {
   &:before{
     content: "\f550";
   }
+}
+.fa-stream() {
+  .fa-stream-style();
 }
 
 .fa-street-view() {
@@ -7617,10 +7657,13 @@
   }
 }
 
-.fa-tasks() {
+.fa-tasks-style() {
   &:before{
     content: "\f0ae";
   }
+}
+.fa-tasks() {
+  .fa-tasks-style();
 }
 
 .fa-taxi() {
@@ -7815,10 +7858,13 @@
   }
 }
 
-.fa-times() {
+.fa-times-style() {
   &:before{
     content: "\f00d";
   }
+}
+.fa-times() {
+  .fa-times-style();
 }
 
 .fa-times-circle() {
@@ -7995,10 +8041,13 @@
   }
 }
 
-.fa-trophy() {
+.fa-trophy-style() {
   &:before{
     content: "\f091";
   }
+}
+.fa-trophy() {
+  .fa-trophy-style();
 }
 
 .fa-truck() {
@@ -8361,10 +8410,13 @@
   }
 }
 
-.fa-users() {
+.fa-users-style() {
   &:before{
     content: "\f0c0";
   }
+}
+.fa-users() {
+  .fa-users-style();
 }
 
 .fa-users-cog() {
@@ -8613,10 +8665,13 @@
   }
 }
 
-.fa-wallet() {
+.fa-wallet-style() {
   &:before{
     content: "\f555";
   }
+}
+.fa-wallet() {
+  .fa-wallet-style();
 }
 
 .fa-warehouse() {

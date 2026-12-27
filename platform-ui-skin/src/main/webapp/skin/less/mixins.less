@@ -19,7 +19,7 @@
 @import "abstract/mixins-legacy.less";
 @import "abstract/mixins-fontawesome.less";
 
-.specific-scrollbar(){
+.specific-scrollbar-style(){
   scrollbar-color: transparent;
 
   &::-webkit-scrollbar, &::-webkit-scrollbar-thumb {
@@ -40,6 +40,12 @@
   &::-webkit-scrollbar-thumb:hover {
     background-color: @primaryColor;
   }
+}
+
+// Outside the .specific-scrollbar ruleset of core/helpers.less, call .specific-scrollbar-style() from core.css:
+// LESS 1.7 matches a .specific-scrollbar() call against that top-level ruleset too, so the body would be emitted twice
+.specific-scrollbar() {
+  .specific-scrollbar-style();
 }
 
 // The surfaces inside a drawer take @background: transparent by default, so the drawer's own Drawers & Popup colour
