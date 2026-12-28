@@ -817,3 +817,107 @@ body .layout-banner-top-section.topbar-menu-transparent {
 .VuetifyApp .layout-mobile-view .layout-footer-section {
   .footer-section-mobile();
 }
+
+/* The order of a page section's columns once they are stacked: the section's own choice, or else the site's.
+   Columns shown side by side on mobile keep their order, and a Footer section keeps its own arrangement */
+.section-mobile-reversed() {
+  > .layout-section-content.flex-column:not(.layout-mobile-columns):not(.layout-footer-section):not(.layout-banner-section) {
+    flex-direction: column-reverse !important;
+
+    > :last-child:has(.layout-application) {
+      padding-bottom: ~"var(--grid-layout-gap, 20px)";
+    }
+    > :first-child {
+      padding-bottom: 0;
+    }
+  }
+}
+.section-mobile-order-rules() {
+  .layout-section[data-mobile-order="REVERSED"] {
+    .section-mobile-reversed();
+  }
+}
+@media (max-width: @maxTabletWidth) {
+  .VuetifyApp .layout-sections-parent {
+    .section-mobile-order-rules();
+  }
+  body.section-mobile-order-reversed .layout-sections-parent .layout-section:not([data-mobile-order="NATURAL"]) {
+    .section-mobile-reversed();
+  }
+}
+/* The page editor's mobile view is a narrow box in a wide window */
+.VuetifyApp .layout-mobile-view {
+  .section-mobile-order-rules();
+}
+body.section-mobile-order-reversed .layout-mobile-view .layout-section:not([data-mobile-order="NATURAL"]) {
+  .section-mobile-reversed();
+}
+
+/* The decoration of a page section: one layer in the decoration colour, cut to the shapes, between the section's
+   background and its content. The layer ends at the section's edges, where the shapes are cut */
+.VuetifyApp .layout-sections-parent .layout-section[data-decoration] {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: ~"var(--sectionDecorationColor, #E4EDF8)";
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+.section-decoration(@name, @top, @bottom, @topSize, @bottomSize) {
+  .VuetifyApp .layout-sections-parent .layout-section[data-decoration="@{name}"] {
+    &::before {
+      .section-decoration-shapes(@top; right -80px top -120px; @topSize);
+    }
+    &[data-decoration-position="BOTTOM_LEFT"]::before {
+      .section-decoration-shapes(@bottom; left -100px bottom -100px; @bottomSize);
+    }
+    &[data-decoration-position="BOTH"]::before {
+      .section-decoration-shapes(~"@{top}, @{bottom}"; ~"right -80px top -120px, left -100px bottom -100px"; ~"@{topSize}, @{bottomSize}");
+    }
+  }
+}
+.section-decoration-shapes(@image; @position; @size) {
+  -webkit-mask-image: @image;
+  mask-image: @image;
+  -webkit-mask-position: @position;
+  mask-position: @position;
+  -webkit-mask-size: @size;
+  mask-size: @size;
+}
+@sectionCircle: ~"radial-gradient(closest-side, #000 99.5%, transparent)";
+@sectionStainTop: ~'url("data:image/svg+xml;charset=utf8,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20220%20210%27%3E%3Cpath%20d=%27M20%2095C5%2045%2040%205%2095%203c60-3%20120%2025%20123%2085%203%2065-45%20120-105%20119C60%20206%2035%20145%2020%2095z%27/%3E%3C/svg%3E")';
+@sectionStainBottom: ~'url("data:image/svg+xml;charset=utf8,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20170%20160%27%3E%3Cpath%20d=%27M8%2070C15%2025%2060%200%20105%206c45%207%2068%2045%2057%2082-7%2025%202%2045-20%2062-35%2022-90%2010-115-15C12%20118%203%2095%208%2070z%27/%3E%3C/svg%3E")';
+.section-decoration(CIRCLES, @sectionCircle, @sectionCircle, ~"420px 420px", ~"320px 320px");
+.section-decoration(STAINS, @sectionStainTop, @sectionStainBottom, ~"440px 420px", ~"340px 320px");
+@media (max-width: @maxTabletWidth) {
+  .VuetifyApp .layout-sections-parent .layout-section[data-decoration]::before {
+    display: none;
+  }
+}
+.VuetifyApp .layout-mobile-view .layout-section[data-decoration]::before {
+  display: none;
+}
+
+/* A floating top bar takes the style of the section under it: data-topbar-style, set on the bar's section while the
+   page scrolls. Light is the bar's own look; the text and icons turn white on the two others */
+body.scroll-top .layout-banner-top-section.topbar-menu-floats[data-topbar-style="DARK"],
+body.scroll-top .layout-banner-top-section.topbar-menu-floats[data-topbar-style="BRAND"] {
+  --allPagesTopBarTextColor: #FFFFFF;
+  --allPagesTopBarIconColor: #FFFFFF;
+}
+body.scroll-top .layout-banner-top-section.topbar-menu-floats[data-topbar-style="DARK"] {
+  background-color: ~"var(--topbarMenuFloatingBackgroundDark, rgba(255, 255, 255, 0.12)) !important";
+}
+body.scroll-top .layout-banner-top-section.topbar-menu-floats[data-topbar-style="BRAND"] {
+  background-color: ~"var(--topbarMenuFloatingBackgroundBrand, #16375A) !important";
+}
