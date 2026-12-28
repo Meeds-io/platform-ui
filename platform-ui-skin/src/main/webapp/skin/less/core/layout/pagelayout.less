@@ -433,8 +433,10 @@ body .layout-banner-top-section.topbar-menu-floats {
 body.scroll-top .layout-banner-top-section.topbar-menu-floats {
   width: ~"calc(100% - 32px)";
   max-width: 1200px;
-  /* a stuck bar sits at its top offset: the gap above it is that offset; the bottom margin stays a transparent bar's */
-  top: ~"calc(var(--sectionStickyTop, 0px) + 8px)";
+  /* a stuck bar sits at its top offset: the gap above it is that offset; the bottom margin stays a transparent bar's.
+     No calc() adding to a variable here: the served stylesheet loses the spaces around its plus sign, which makes it
+     invalid, and the bar scrolls away */
+  top: 8px;
   margin-left: auto;
   margin-right: auto;
   border-radius: 16px;
