@@ -780,8 +780,12 @@ body .layout-banner-top-section.topbar-menu-transparent {
 
 /* A Footer section on tablet and mobile: its link columns go two per row after the other blocks, and its legal links go last, under the copyright */
 .footer-section-mobile() {
-  flex-flow: row wrap !important;
   column-gap: ~"var(--grid-layout-gap, 20px)";
+
+  // The section also has Vuetify's flex-column, whose !important rule is loaded after this one: naming flex-column here makes this rule more specific
+  &.flex-column {
+    flex-flow: row wrap !important;
+  }
 
   > .grid-cell {
     flex: 0 0 100%;
