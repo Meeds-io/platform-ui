@@ -1290,34 +1290,41 @@
   }
 }
 
-// Paragraph styles of the rich editors (Eyebrow, Eyebrow with dot, Badge):
-// not scoped to the application, so that the editor's own frame shows them as
-// the published content does. They keep the paragraph's text color, which the
-// dot and the pill border follow, and the same size on every screen.
-p.text-eyebrow, p.text-eyebrow-dot, p.text-badge {
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+// Paragraph styles of the rich editors (Eyebrow, Eyebrow with dot, Badge).
+// They keep the paragraph's text color, which the dot and the pill border
+// follow, and the same size on every screen. Applied unscoped, for the
+// editor's own frame, and inside the published content's reset box, whose
+// reset rule outranks an unscoped one.
+.rich-paragraph-styles() {
+  p.text-eyebrow, p.text-eyebrow-dot, p.text-badge {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  p.text-eyebrow-dot::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 8px 0 0 ~'; /** orientation=lt */ ';
+    margin: 0 0 0 8px ~'; /** orientation=rt */ ';
+    border-radius: 50%;
+    background-color: currentColor;
+    vertical-align: middle;
+  }
+  p.text-badge {
+    display: table;
+    padding: 6px 14px;
+    line-height: 1;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+  }
 }
-p.text-eyebrow-dot::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin: 0 8px 0 0 ~'; /** orientation=lt */ ';
-  margin: 0 0 0 8px ~'; /** orientation=rt */ ';
-  border-radius: 50%;
-  background-color: currentColor;
-  vertical-align: middle;
-}
-p.text-badge {
-  display: table;
-  padding: 6px 14px;
-  line-height: 1;
-  border: 1px solid currentColor;
-  border-radius: 999px;
+.rich-paragraph-styles();
+.VuetifyApp .v-application .reset-style-box {
+  .rich-paragraph-styles();
 }
 
 .background-grey-primary {
