@@ -854,12 +854,13 @@ body.section-mobile-order-reversed .layout-mobile-view .layout-section:not([data
 }
 
 /* The decoration of a page section: one layer in the decoration colour, cut to the shapes, between the section's
-   background and its content. The layer ends at the section's edges, where the shapes are cut */
+   background and its content. The layer ends at the section's edges, where the shapes are cut.
+   It comes after the section's .layout-background-layer, which has the same z-index, and is painted over it */
 .VuetifyApp .layout-sections-parent .layout-section[data-decoration] {
   position: relative;
   isolation: isolate;
 
-  &::before {
+  &::after {
     content: "";
     position: absolute;
     top: 0;
@@ -875,13 +876,13 @@ body.section-mobile-order-reversed .layout-mobile-view .layout-section:not([data
 }
 .section-decoration(@name, @top, @bottom, @topSize, @bottomSize) {
   .VuetifyApp .layout-sections-parent .layout-section[data-decoration="@{name}"] {
-    &::before {
+    &::after {
       .section-decoration-shapes(@top; right -80px top -120px; @topSize);
     }
-    &[data-decoration-position="BOTTOM_LEFT"]::before {
+    &[data-decoration-position="BOTTOM_LEFT"]::after {
       .section-decoration-shapes(@bottom; left -100px bottom -100px; @bottomSize);
     }
-    &[data-decoration-position="BOTH"]::before {
+    &[data-decoration-position="BOTH"]::after {
       .section-decoration-shapes(~"@{top}, @{bottom}"; ~"right -80px top -120px, left -100px bottom -100px"; ~"@{topSize}, @{bottomSize}");
     }
   }
@@ -900,11 +901,11 @@ body.section-mobile-order-reversed .layout-mobile-view .layout-section:not([data
 .section-decoration(CIRCLES, @sectionCircle, @sectionCircle, ~"420px 420px", ~"320px 320px");
 .section-decoration(STAINS, @sectionStainTop, @sectionStainBottom, ~"440px 420px", ~"340px 320px");
 @media (max-width: @maxTabletWidth) {
-  .VuetifyApp .layout-sections-parent .layout-section[data-decoration]::before {
+  .VuetifyApp .layout-sections-parent .layout-section[data-decoration]::after {
     display: none;
   }
 }
-.VuetifyApp .layout-mobile-view .layout-section[data-decoration]::before {
+.VuetifyApp .layout-mobile-view .layout-section[data-decoration]::after {
   display: none;
 }
 
