@@ -38,6 +38,10 @@
 // is too close to the branded one. Each one has a contrast of at least 3:1 (WCAG
 // 1.4.11, graphical objects) against a white card and against #121212:
 // 5.28/3.55, 4.29/4.37, 5.60/3.34, 5.56/3.37, 4.23/4.42, 4.77/3.92, 5.46/3.43.
+// In the dark display mode the card has no background of its own and a chart is
+// drawn on the page's dark surfaces (#1E2328, #2A3036): the lighter @chartSeriesDark
+// values below, each at least 3:1 on both, are set as --skinChartSeries2..8 by
+// core/displayModes.less, and the card reads them with the light value as fallback.
 @chartSeries2: #2f6db5;
 @chartSeries3: #c25e0c;
 @chartSeries4: #7b52b9;
@@ -45,6 +49,13 @@
 @chartSeries6: #4a8a2a;
 @chartSeries7: #8f6e00;
 @chartSeries8: #5d6b7a;
+@chartSeriesDark2: #5a9be0;
+@chartSeriesDark3: #e8812f;
+@chartSeriesDark4: #a785e0;
+@chartSeriesDark5: #e0607f;
+@chartSeriesDark6: #6bb04a;
+@chartSeriesDark7: #c9a227;
+@chartSeriesDark8: #8c9aa9;
 
 // The base table look, applied inside a rich-content container.
 // border-collapse and border-spacing are !important to beat the CKEditor 4
@@ -350,13 +361,13 @@
 // container's computed style: Less variables do not reach the browser.
 .rich-visual-card() {
   --chartSeries1: @primaryColor;
-  --chartSeries2: @chartSeries2;
-  --chartSeries3: @chartSeries3;
-  --chartSeries4: @chartSeries4;
-  --chartSeries5: @chartSeries5;
-  --chartSeries6: @chartSeries6;
-  --chartSeries7: @chartSeries7;
-  --chartSeries8: @chartSeries8;
+  --chartSeries2: var(--skinChartSeries2, @chartSeries2);
+  --chartSeries3: var(--skinChartSeries3, @chartSeries3);
+  --chartSeries4: var(--skinChartSeries4, @chartSeries4);
+  --chartSeries5: var(--skinChartSeries5, @chartSeries5);
+  --chartSeries6: var(--skinChartSeries6, @chartSeries6);
+  --chartSeries7: var(--skinChartSeries7, @chartSeries7);
+  --chartSeries8: var(--skinChartSeries8, @chartSeries8);
 
   // the margin beats the reset-style-box revert by specificity
   .rich-visual {
@@ -547,13 +558,13 @@
     }
 
     // mind map and timeline branches take the series colours, in order
-    .section-0 .label-container, .section-0 .node-bkg, .edgePaths .section-edge-0 { stroke: @chartSeries2; }
-    .section-1 .label-container, .section-1 .node-bkg, .edgePaths .section-edge-1 { stroke: @chartSeries3; }
-    .section-2 .label-container, .section-2 .node-bkg, .edgePaths .section-edge-2 { stroke: @chartSeries4; }
-    .section-3 .label-container, .section-3 .node-bkg, .edgePaths .section-edge-3 { stroke: @chartSeries5; }
-    .section-4 .label-container, .section-4 .node-bkg, .edgePaths .section-edge-4 { stroke: @chartSeries6; }
-    .section-5 .label-container, .section-5 .node-bkg, .edgePaths .section-edge-5 { stroke: @chartSeries7; }
-    .section-6 .label-container, .section-6 .node-bkg, .edgePaths .section-edge-6 { stroke: @chartSeries8; }
+    .section-0 .label-container, .section-0 .node-bkg, .edgePaths .section-edge-0 { stroke: var(--chartSeries2); }
+    .section-1 .label-container, .section-1 .node-bkg, .edgePaths .section-edge-1 { stroke: var(--chartSeries3); }
+    .section-2 .label-container, .section-2 .node-bkg, .edgePaths .section-edge-2 { stroke: var(--chartSeries4); }
+    .section-3 .label-container, .section-3 .node-bkg, .edgePaths .section-edge-3 { stroke: var(--chartSeries5); }
+    .section-4 .label-container, .section-4 .node-bkg, .edgePaths .section-edge-4 { stroke: var(--chartSeries6); }
+    .section-5 .label-container, .section-5 .node-bkg, .edgePaths .section-edge-5 { stroke: var(--chartSeries7); }
+    .section-6 .label-container, .section-6 .node-bkg, .edgePaths .section-edge-6 { stroke: var(--chartSeries8); }
 
     // gantt: striped sections, bars and milestones in the primary colour
     rect.section0, rect.section2 {
