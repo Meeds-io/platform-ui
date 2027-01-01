@@ -1736,9 +1736,15 @@
   width: 24px;
   height: 24px;
   padding: 0 !important;
-  margin: 0 !important;
+  // less high than a line of text for the line, which keeps its height
+  margin: -6px 0 !important;
   margin-inline-start: 1px !important;
-  margin-inline-end: -2px !important;
+  margin-inline-end: -1px !important;
+  // centred on the text's digits and capitals: middle alone centres on its small letters
+  position: relative;
+  top: -0.1em;
+  top: ~"calc(0.5ex - 0.5cap)";
+  vertical-align: middle !important;
   border: 0 !important;
   background: transparent !important;
   // left out of a text selected by hand
