@@ -1723,3 +1723,67 @@
     box-shadow: ~"0 0 0 4px light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.12))" !important;
   }
 }
+
+/*
+ * The number by which a text cites a source: a disc in a wider button. What is clicked is 24px wide on every screen,
+ * the disc 18px, and 24px where it is touched. The text comes as near to the disc on every screen.
+ * !important: a published text resets the borders, sizes and margins of what it holds (.reset-style-box)
+ */
+.source-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0 !important;
+  // less high than a line of text for the line, which keeps its height
+  margin: -6px 0 !important;
+  margin-inline-start: 1px !important;
+  margin-inline-end: -1px !important;
+  // centred on the text's digits and capitals: middle alone centres on its small letters
+  position: relative;
+  top: -0.1em;
+  top: ~"calc(0.5ex - 0.5cap)";
+  vertical-align: middle !important;
+  border: 0 !important;
+  background: transparent !important;
+  // left out of a text selected by hand
+  -webkit-user-select: none;
+  user-select: none;
+  // two numbers in a row: none covers the other
+  &.source-number-joined {
+    margin-inline-end: 1px !important;
+  }
+}
+.source-number-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1px solid currentColor !important;
+  border-radius: 50%;
+  font-size: @textSubtitleFontSize !important;
+  font-weight: bold;
+  line-height: 1;
+}
+@media (max-width: @maxTabletWidth) {
+  .source-number {
+    margin-inline-start: 4px !important;
+    margin-inline-end: 2px !important;
+  }
+  .source-number-disc {
+    width: 24px;
+    height: 24px;
+  }
+}
+// A row of a list of sources, and the one the user asked for: only its colours change
+.source-row {
+  border-inline-start: 3px solid transparent;
+  &.source-row-selected {
+    border-inline-start-color: @primaryColor;
+    background-color: ~"color-mix(in srgb, @{primaryColor} 12%, transparent)";
+  }
+}
